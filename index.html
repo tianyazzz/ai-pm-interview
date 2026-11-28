@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 产品经理面经题库</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #e0e0e0;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 40px 20px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: #9e9e9e;
+      font-size: 0.95rem;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: #b0b0b0;
+    }
+
+    .stat-item span {
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    /* Controls */
+    .controls {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .search-box:focus {
+      border-color: #667eea;
+    }
+
+    .search-box::placeholder {
+      color: #666;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #b0b0b0;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      background: rgba(102, 126, 234, 0.15);
+      border-color: rgba(102, 126, 234, 0.3);
+      color: #667eea;
+    }
+
+    .filter-btn.active {
+      background: rgba(102, 126, 234, 0.2);
+      border-color: #667eea;
+      color: #667eea;
+    }
+
+    /* Question List */
+    .question-list {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    .category-section {
+      margin-bottom: 32px;
+    }
+
+    .category-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 12px;
+      padding-left: 12px;
+      border-left: 3px solid #667eea;
+    }
+
+    .question-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .question-card:hover {
+      border-color: rgba(102, 126, 234, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .question-header {
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .question-number {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .question-text {
+      flex: 1;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #e8e8e8;
+    }
+
+    .toggle-icon {
+      color: #666;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+
+    .question-card.open .toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    .answer-section {
+      display: none;
+      padding: 0 20px 16px 60px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .question-card.open .answer-section {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .answer-text {
+      color: #b8b8b8;
+      font-size: 0.9rem;
+      white-space: pre-line;
+      line-height: 1.8;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: rgba(102, 126, 234, 0.12);
+      color: #667eea;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666;
+    }
+
+    .empty-state .icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    /* Shuffle button */
+    .shuffle-btn {
+      padding: 10px 24px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .shuffle-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 1.5rem;
+      }
+      .controls {
+        flex-direction: column;
+      }
+      .answer-section {
+        padding-left: 20px;
+      }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>🤖 AI 产品经理面经题库</h1>
+    <p>系统化整理 AI PM 面试高频题目与参考答案</p>
+    <div class="stats">
+      <div class="stat-item">📚 共 <span id="totalCount">0</span> 题</div>
+      <div class="stat-item">📂 <span id="categoryCount">0</span> 个分类</div>
+      <div class="stat-item">🔍 显示 <span id="displayCount">0</span> 题</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input type="text" class="search-box" id="searchInput" placeholder="🔍 搜索题目或关键词...">
+    <div id="filterBtns"></div>
+    <button class="shuffle-btn" onclick="shuffleQuestions()">🎲 随机刷题</button>
+  </div>
+
+  <div class="question-list" id="questionList"></div>
+
+  <div class="footer">
+    <p>AI 产品经理面经题库 · 持续更新中 · 祝你面试顺利 🎯</p>
+  </div>
+
+  <script src="questions.js"></script>
+  <script>
+    let currentFilter = "全部";
+    let searchQuery = "";
+
+    // Get unique categories
+    function getCategories() {
+      const cats = [...new Set(questions.map(q => q.category))];
+      return ["全部", ...cats];
+    }
+
+    // Render filter buttons
+    function renderFilters() {
+      const container = document.getElementById("filterBtns");
+      const fragment = document.createDocumentFragment();
+      getCategories().forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = `filter-btn ${cat === currentFilter ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          currentFilter = cat;
+          renderFilters();
+          renderQuestions();
+        };
+        fragment.appendChild(btn);
+      });
+      container.innerHTML = "";
+      container.style.display = "flex";
+      container.style.gap = "8px";
+      container.style.flexWrap = "wrap";
+      container.appendChild(fragment);
+    }
+
+    // Filter questions
+    function getFilteredQuestions() {
+      return questions.filter(q => {
+        const matchCategory = currentFilter === "全部" || q.category === currentFilter;
+        const matchSearch = !searchQuery ||
+          q.question.toLowerCase().includes(searchQuery) ||
+          q.answer.toLowerCase().includes(searchQuery) ||
+          q.tags.some(t => t.toLowerCase().includes(searchQuery));
+        return matchCategory && matchSearch;
+      });
+    }
+
+    // Render questions
+    function renderQuestions() {
+      const filtered = getFilteredQuestions();
+      const container = document.getElementById("questionList");
+
+      // Update stats
+      document.getElementById("totalCount").textContent = questions.length;
+      document.getElementById("categoryCount").textContent = getCategories().length - 1;
+      document.getElementById("displayCount").textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">🔍</div>
+            <p>没有找到匹配的题目</p>
+            <p style="font-size: 0.85rem; margin-top: 8px;">试试其他关键词或分类</p>
+          </div>`;
+        return;
+      }
+
+      // Group by category
+      const grouped = {};
+      filtered.forEach(q => {
+        if (!grouped[q.category]) grouped[q.category] = [];
+        grouped[q.category].push(q);
+      });
+
+      let html = "";
+      for (const [category, items] of Object.entries(grouped)) {
+        html += `<div class="category-section">`;
+        html += `<div class="category-title">${category}</div>`;
+        items.forEach(q => {
+          html += `
+            <div class="question-card" id="card-${q.id}">
+              <div class="question-header" onclick="toggleCard(${q.id})">
+                <div class="question-number">${q.id}</div>
+                <div class="question-text">${q.question}</div>
+                <div class="toggle-icon">▼</div>
+              </div>
+              <div class="answer-section">
+                <div class="answer-text">${q.answer}</div>
+                <div class="tags">
+                  ${q.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+                </div>
+              </div>
+            </div>`;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Toggle card
+    function toggleCard(id) {
+      const card = document.getElementById(`card-${id}`);
+      card.classList.toggle("open");
+    }
+
+    // Shuffle - pick 5 random questions
+    function shuffleQuestions() {
+      currentFilter = "全部";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      renderFilters();
+
+      const shuffled = [...questions].sort(() => Math.random() - 0.5).slice(0, 5);
+      const container = document.getElementById("questionList");
+
+      document.getElementById("displayCount").textContent = shuffled.length;
+
+      let html = `<div class="category-section">`;
+      html += `<div class="category-title">🎲 随机 5 题挑战</div>`;
+      shuffled.forEach(q => {
+        html += `
+          <div class="question-card" id="card-${q.id}">
+            <div class="question-header" onclick="toggleCard(${q.id})">
+              <div class="question-number">${q.id}</div>
+              <div class="question-text">${q.question}</div>
+              <div class="toggle-icon">▼</div>
+            </div>
+            <div class="answer-section">
+              <div class="answer-text">${q.answer}</div>
+              <div class="tags">
+                ${q.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+              </div>
+            </div>
+          </div>`;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    // Search
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderQuestions();
+    });
+
+    // Init
+    renderFilters();
+    renderQuestions();
+  </script>
+
+</body>
+</html>
