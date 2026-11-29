@@ -1,459 +1,721 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AI 产品经理面经题库</title>
   <style>
+    :root {
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --primary: #2f54eb;
+      --primary-light: #eef2ff;
+      --text-main: #1d2129;
+      --text-sub: #4e5969;
+      --text-muted: #86909c;
+      --border: #e5e6eb;
+      --star-active: #ffb400;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-      color: #e0e0e0;
-      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
       line-height: 1.6;
+      padding-bottom: 40px;
     }
 
-    /* Header */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    /* 顶部标题区 */
     .header {
-      text-align: center;
-      padding: 40px 20px 20px;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
     }
 
-    .header h1 {
-      font-size: 2rem;
+    .header-title h1 {
+      font-size: 22px;
       font-weight: 700;
-      background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .header-title p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .fav-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .fav-filter-btn.active {
+      background: #fffbeb;
+      border-color: var(--star-active);
+      color: #b27700;
+    }
+
+    /* 搜索框 */
+    .search-box {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 42px;
+      padding: 0 36px 0 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e5e6eb;
+      color: #4e5969;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 12px;
+      line-height: 18px;
+      text-align: center;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* 知识点筛选区 */
+    .tags-section {
+      margin-bottom: 16px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
       margin-bottom: 8px;
     }
 
-    .header p {
-      color: #9e9e9e;
-      font-size: 0.95rem;
-    }
-
-    .stats {
+    .tags-wrap {
       display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-top: 16px;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .stat-item {
-      background: rgba(255, 255, 255, 0.06);
-      padding: 8px 20px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      color: #b0b0b0;
+    .tag-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--bg-card);
+      color: var(--text-sub);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
     }
 
-    .stat-item span {
-      color: #667eea;
-      font-weight: 600;
+    .tag-chip:hover {
+      background: #eef1f6;
     }
 
-    /* Controls */
-    .controls {
-      max-width: 900px;
-      margin: 24px auto;
-      padding: 0 20px;
+    .tag-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* 列表头部统计 */
+    .list-header {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 10px;
+    }
+
+    .list-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .list-count {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 题目卡片 */
+    .card-list {
+      display: flex;
+      flex-direction: column;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .search-box {
-      flex: 1;
-      min-width: 200px;
-      padding: 10px 16px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      color: #fff;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.3s;
-    }
-
-    .search-box:focus {
-      border-color: #667eea;
-    }
-
-    .search-box::placeholder {
-      color: #666;
-    }
-
-    .filter-btn {
-      padding: 8px 18px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      color: #b0b0b0;
-      font-size: 0.85rem;
+    .q-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0, 0, 0, 0.03);
       cursor: pointer;
-      transition: all 0.3s;
-      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .filter-btn:hover {
-      background: rgba(102, 126, 234, 0.15);
-      border-color: rgba(102, 126, 234, 0.3);
-      color: #667eea;
+    .q-card:active {
+      transform: scale(0.992);
     }
 
-    .filter-btn.active {
-      background: rgba(102, 126, 234, 0.2);
-      border-color: #667eea;
-      color: #667eea;
+    .q-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      margin-bottom: 8px;
     }
 
-    /* Question List */
-    .question-list {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 20px 40px;
-    }
-
-    .category-section {
-      margin-bottom: 32px;
-    }
-
-    .category-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #667eea;
-      margin-bottom: 12px;
-      padding-left: 12px;
-      border-left: 3px solid #667eea;
-    }
-
-    .question-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      margin-bottom: 12px;
+    .q-summary {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      transition: all 0.3s;
+      margin-bottom: 12px;
     }
 
-    .question-card:hover {
-      border-color: rgba(102, 126, 234, 0.3);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .question-header {
-      padding: 16px 20px;
-      cursor: pointer;
+    .q-footer {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-tag {
+      font-size: 12px;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .detail-link {
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .star-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border: none;
+      background: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .star-btn:hover {
+      background: #f2f3f5;
+    }
+
+    .star-btn.starred {
+      color: var(--star-active);
+      font-weight: 600;
+    }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      font-size: 14px;
+    }
+
+    /* 详情弹窗 / 底部抽屉 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-mask.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-mask {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 16px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
     }
 
-    .question-number {
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: #fff;
-      min-width: 28px;
+    .modal-header h3 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .close-modal {
+      border: none;
+      background: #f2f3f5;
+      color: var(--text-sub);
+      width: 28px;
       height: 28px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 600;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
       flex-shrink: 0;
     }
 
-    .question-text {
-      flex: 1;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: #e8e8e8;
+    .modal-body {
+      padding: 16px 18px 28px;
+      overflow-y: auto;
     }
 
-    .toggle-icon {
-      color: #666;
-      transition: transform 0.3s;
-      flex-shrink: 0;
-      font-size: 1.2rem;
+    .modal-summary-box {
+      background: var(--primary-light);
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 18px;
     }
 
-    .question-card.open .toggle-icon {
-      transform: rotate(180deg);
+    .modal-summary-box strong {
+      color: var(--primary);
     }
 
     .answer-section {
-      display: none;
-      padding: 0 20px 16px 60px;
-      animation: fadeIn 0.3s ease;
+      margin-bottom: 18px;
     }
 
-    .question-card.open .answer-section {
-      display: block;
+    .answer-section h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .answer-section ul {
+      padding-left: 18px;
+      color: var(--text-sub);
+      font-size: 14px;
     }
 
-    .answer-text {
-      color: #b8b8b8;
-      font-size: 0.9rem;
-      white-space: pre-line;
-      line-height: 1.8;
+    .answer-section li {
+      margin-bottom: 6px;
+      line-height: 1.6;
     }
 
-    .tags {
-      display: flex;
-      gap: 6px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .tag {
-      background: rgba(102, 126, 234, 0.12);
-      color: #667eea;
-      padding: 2px 10px;
-      border-radius: 12px;
-      font-size: 0.75rem;
-    }
-
-    /* Empty state */
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: #666;
-    }
-
-    .empty-state .icon {
-      font-size: 3rem;
-      margin-bottom: 16px;
-    }
-
-    /* Shuffle button */
-    .shuffle-btn {
-      padding: 10px 24px;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      border: none;
+    .followup-box {
+      background: #f7f8fa;
       border-radius: 10px;
-      color: #fff;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s;
+      padding: 12px 14px;
+      margin-top: 16px;
     }
 
-    .shuffle-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    .followup-box h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #d46b08;
+      margin-bottom: 8px;
     }
 
-    /* Responsive */
-    @media (max-width: 600px) {
-      .header h1 {
-        font-size: 1.5rem;
-      }
-      .controls {
-        flex-direction: column;
-      }
-      .answer-section {
-        padding-left: 20px;
-      }
+    .followup-box ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-sub);
     }
 
-    /* Footer */
-    .footer {
-      text-align: center;
-      padding: 20px;
-      color: #555;
-      font-size: 0.8rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    .followup-box li {
+      margin-bottom: 5px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafafa;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <!-- 顶部标题 -->
+    <div class="header">
+      <div class="header-title">
+        <h1>AI 产品经理面经</h1>
+        <p>按知识点模块拆解，逐条复盘核心抓手</p>
+      </div>
+      <button id="favFilterBtn" class="fav-filter-btn" onclick="toggleFavFilter()">
+        <span>☆</span> <span id="favFilterText">只看收藏</span>
+      </button>
+    </div>
 
-  <div class="header">
-    <h1>🤖 AI 产品经理面经题库</h1>
-    <p>系统化整理 AI PM 面试高频题目与参考答案</p>
-    <div class="stats">
-      <div class="stat-item">📚 共 <span id="totalCount">0</span> 题</div>
-      <div class="stat-item">📂 <span id="categoryCount">0</span> 个分类</div>
-      <div class="stat-item">🔍 显示 <span id="displayCount">0</span> 题</div>
+    <!-- 搜索框 -->
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="搜索面试题、关键词或解题抓手..."
+        oninput="handleSearch()"
+      />
+      <button id="clearSearchBtn" class="clear-btn" onclick="clearSearch()">×</button>
+    </div>
+
+    <!-- 知识点胶囊筛选 -->
+    <div class="tags-section">
+      <div class="section-label">知识点</div>
+      <div class="tags-wrap" id="tagsContainer"></div>
+    </div>
+
+    <!-- 列表头部 -->
+    <div class="list-header">
+      <h2 id="currentCategoryTitle">全部面经</h2>
+      <span class="list-count" id="listCount">0 条面经</span>
+    </div>
+
+    <!-- 题目卡片列表 -->
+    <div class="card-list" id="cardList"></div>
+  </div>
+
+  <!-- 详情抽屉弹窗 -->
+  <div class="modal-mask" id="modalMask" onclick="closeModalOnMask(event)">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button class="close-modal" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <div class="q-tags" id="modalTags"></div>
+        <button class="star-btn" id="modalStarBtn" onclick="toggleModalStar()"></button>
+      </div>
     </div>
   </div>
 
-  <div class="controls">
-    <input type="text" class="search-box" id="searchInput" placeholder="🔍 搜索题目或关键词...">
-    <div id="filterBtns"></div>
-    <button class="shuffle-btn" onclick="shuffleQuestions()">🎲 随机刷题</button>
-  </div>
-
-  <div class="question-list" id="questionList"></div>
-
-  <div class="footer">
-    <p>AI 产品经理面经题库 · 持续更新中 · 祝你面试顺利 🎯</p>
-  </div>
-
-  <script src="questions.js"></script>
+  <!-- 引入独立题库数据 -->
+  <script src="./questions.js"></script>
   <script>
-    let currentFilter = "全部";
-    let searchQuery = "";
+    const STORAGE_KEY = "aipm_interview_favorites_v1";
+    let favorites = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let selectedTag = "全部";
+    let onlyFavorites = false;
+    let searchKeyword = "";
+    let activeQuestionId = null;
 
-    // Get unique categories
-    function getCategories() {
-      const cats = [...new Set(questions.map(q => q.category))];
-      return ["全部", ...cats];
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...favorites]));
     }
 
-    // Render filter buttons
-    function renderFilters() {
-      const container = document.getElementById("filterBtns");
-      const fragment = document.createDocumentFragment();
-      getCategories().forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = `filter-btn ${cat === currentFilter ? "active" : ""}`;
-        btn.textContent = cat;
-        btn.onclick = () => {
-          currentFilter = cat;
-          renderFilters();
-          renderQuestions();
-        };
-        fragment.appendChild(btn);
-      });
-      container.innerHTML = "";
-      container.style.display = "flex";
-      container.style.gap = "8px";
-      container.style.flexWrap = "wrap";
-      container.appendChild(fragment);
+    function renderTags() {
+      const container = document.getElementById("tagsContainer");
+      const tags = ["全部", ...ALL_TAGS];
+      container.innerHTML = tags
+        .map(
+          (tag) => `
+          <div class="tag-chip ${selectedTag === tag ? "active" : ""}" onclick="selectTag('${tag}')">
+            ${tag}
+          </div>
+        `
+        )
+        .join("");
     }
 
-    // Filter questions
+    function selectTag(tag) {
+      selectedTag = tag;
+      renderTags();
+      renderList();
+    }
+
+    function toggleFavFilter() {
+      onlyFavorites = !onlyFavorites;
+      const btn = document.getElementById("favFilterBtn");
+      btn.classList.toggle("active", onlyFavorites);
+      document.getElementById("favFilterText").textContent = onlyFavorites
+        ? `已收藏 (${favorites.size})`
+        : "只看收藏";
+      renderList();
+    }
+
+    function handleSearch() {
+      const input = document.getElementById("searchInput");
+      searchKeyword = input.value.trim().toLowerCase();
+      document.getElementById("clearSearchBtn").style.display = searchKeyword ? "block" : "none";
+      renderList();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      searchKeyword = "";
+      document.getElementById("clearSearchBtn").style.display = "none";
+      renderList();
+    }
+
+    function toggleStar(id, event) {
+      if (event) event.stopPropagation();
+      if (favorites.has(id)) {
+        favorites.delete(id);
+      } else {
+        favorites.add(id);
+      }
+      saveFavorites();
+      if (onlyFavorites) {
+        document.getElementById("favFilterText").textContent = `已收藏 (${favorites.size})`;
+      }
+      renderList();
+      if (activeQuestionId === id) {
+        updateModalStarBtn(id);
+      }
+    }
+
     function getFilteredQuestions() {
-      return questions.filter(q => {
-        const matchCategory = currentFilter === "全部" || q.category === currentFilter;
-        const matchSearch = !searchQuery ||
-          q.question.toLowerCase().includes(searchQuery) ||
-          q.answer.toLowerCase().includes(searchQuery) ||
-          q.tags.some(t => t.toLowerCase().includes(searchQuery));
-        return matchCategory && matchSearch;
+      return QUESTIONS.filter((q) => {
+        if (selectedTag !== "全部" && !q.tags.includes(selectedTag)) return false;
+        if (onlyFavorites && !favorites.has(q.id)) return false;
+        if (searchKeyword) {
+          const textPool = [
+            q.question,
+            q.summary,
+            ...q.tags,
+            ...(q.sections || []).flatMap((s) => [s.title, ...(s.points || [])]),
+            ...(q.followUps || [])
+          ]
+            .join(" ")
+            .toLowerCase();
+          if (!textPool.includes(searchKeyword)) return false;
+        }
+        return true;
       });
     }
 
-    // Render questions
-    function renderQuestions() {
+    function renderList() {
       const filtered = getFilteredQuestions();
-      const container = document.getElementById("questionList");
+      document.getElementById("currentCategoryTitle").textContent =
+        selectedTag === "全部" ? "AI 产品经理高频面经" : selectedTag;
+      document.getElementById("listCount").textContent = `${filtered.length} 条面经`;
 
-      // Update stats
-      document.getElementById("totalCount").textContent = questions.length;
-      document.getElementById("categoryCount").textContent = getCategories().length - 1;
-      document.getElementById("displayCount").textContent = filtered.length;
-
+      const listEl = document.getElementById("cardList");
       if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="icon">🔍</div>
-            <p>没有找到匹配的题目</p>
-            <p style="font-size: 0.85rem; margin-top: 8px;">试试其他关键词或分类</p>
-          </div>`;
+        listEl.innerHTML = `<div class="empty-state">暂无匹配的面经题目，试试切换知识点或清空搜索词~</div>`;
         return;
       }
 
-      // Group by category
-      const grouped = {};
-      filtered.forEach(q => {
-        if (!grouped[q.category]) grouped[q.category] = [];
-        grouped[q.category].push(q);
-      });
-
-      let html = "";
-      for (const [category, items] of Object.entries(grouped)) {
-        html += `<div class="category-section">`;
-        html += `<div class="category-title">${category}</div>`;
-        items.forEach(q => {
-          html += `
-            <div class="question-card" id="card-${q.id}">
-              <div class="question-header" onclick="toggleCard(${q.id})">
-                <div class="question-number">${q.id}</div>
-                <div class="question-text">${q.question}</div>
-                <div class="toggle-icon">▼</div>
-              </div>
-              <div class="answer-section">
-                <div class="answer-text">${q.answer}</div>
-                <div class="tags">
-                  ${q.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+      listEl.innerHTML = filtered
+        .map((q) => {
+          const isFav = favorites.has(q.id);
+          return `
+            <div class="q-card" onclick="openModal('${q.id}')">
+              <div class="q-title">${q.question}</div>
+              <div class="q-summary">${q.summary}</div>
+              <div class="q-footer">
+                <div class="q-tags">
+                  ${q.tags.map((t) => `<span class="q-tag">${t}</span>`).join("")}
+                </div>
+                <div class="q-actions">
+                  <span class="detail-link">查看详情 ›</span>
+                  <button class="star-btn ${isFav ? "starred" : ""}" onclick="toggleStar('${q.id}', event)">
+                    ${isFav ? "★ 已收藏" : "☆ 收藏"}
+                  </button>
                 </div>
               </div>
-            </div>`;
-        });
-        html += `</div>`;
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openModal(id) {
+      const q = QUESTIONS.find((item) => item.id === id);
+      if (!q) return;
+      activeQuestionId = id;
+
+      document.getElementById("modalTitle").textContent = q.question;
+      document.getElementById("modalTags").innerHTML = q.tags
+        .map((t) => `<span class="q-tag">${t}</span>`)
+        .join("");
+
+      const sectionsHtml = (q.sections || [])
+        .map(
+          (sec) => `
+          <div class="answer-section">
+            <h4>${sec.title}</h4>
+            <ul>
+              ${sec.points.map((pt) => `<li>${pt}</li>`).join("")}
+            </ul>
+          </div>
+        `
+        )
+        .join("");
+
+      const followUpsHtml =
+        q.followUps && q.followUps.length
+          ? `
+          <div class="followup-box">
+            <h4>💡 面试官常见连环追问</h4>
+            <ul>
+              ${q.followUps.map((f) => `<li>${f}</li>`).join("")}
+            </ul>
+          </div>
+        `
+          : "";
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="modal-summary-box">
+          <strong>一句话核心抓手：</strong>${q.summary}
+        </div>
+        ${sectionsHtml}
+        ${followUpsHtml}
+      `;
+
+      updateModalStarBtn(id);
+      document.getElementById("modalMask").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function updateModalStarBtn(id) {
+      const isFav = favorites.has(id);
+      const btn = document.getElementById("modalStarBtn");
+      btn.className = `star-btn ${isFav ? "starred" : ""}`;
+      btn.innerHTML = isFav ? "★ 已收藏" : "☆ 收藏本题";
+    }
+
+    function toggleModalStar() {
+      if (activeQuestionId) {
+        toggleStar(activeQuestionId);
       }
-
-      container.innerHTML = html;
     }
 
-    // Toggle card
-    function toggleCard(id) {
-      const card = document.getElementById(`card-${id}`);
-      card.classList.toggle("open");
+    function closeModal() {
+      document.getElementById("modalMask").classList.remove("open");
+      document.body.style.overflow = "";
+      activeQuestionId = null;
     }
 
-    // Shuffle - pick 5 random questions
-    function shuffleQuestions() {
-      currentFilter = "全部";
-      searchQuery = "";
-      document.getElementById("searchInput").value = "";
-      renderFilters();
-
-      const shuffled = [...questions].sort(() => Math.random() - 0.5).slice(0, 5);
-      const container = document.getElementById("questionList");
-
-      document.getElementById("displayCount").textContent = shuffled.length;
-
-      let html = `<div class="category-section">`;
-      html += `<div class="category-title">🎲 随机 5 题挑战</div>`;
-      shuffled.forEach(q => {
-        html += `
-          <div class="question-card" id="card-${q.id}">
-            <div class="question-header" onclick="toggleCard(${q.id})">
-              <div class="question-number">${q.id}</div>
-              <div class="question-text">${q.question}</div>
-              <div class="toggle-icon">▼</div>
-            </div>
-            <div class="answer-section">
-              <div class="answer-text">${q.answer}</div>
-              <div class="tags">
-                ${q.tags.map(t => `<span class="tag">${t}</span>`).join("")}
-              </div>
-            </div>
-          </div>`;
-      });
-      html += `</div>`;
-      container.innerHTML = html;
+    function closeModalOnMask(event) {
+      if (event.target.id === "modalMask") {
+        closeModal();
+      }
     }
 
-    // Search
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value.toLowerCase().trim();
-      renderQuestions();
-    });
-
-    // Init
-    renderFilters();
-    renderQuestions();
+    renderTags();
+    renderList();
   </script>
-
 </body>
 </html>
